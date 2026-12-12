@@ -2,3 +2,33 @@
 
 #author .history{grid-template-columns:1.5fr 1fr}#author h3{font-size:22px;margin:0 0 8px}.biography p+h3{margin-top:24px!important}.biography .note{margin-top:20px}@media(max-width:760px){#author .history{grid-template-columns:1fr;gap:26px}}
 .portrait{display:grid;grid-template-columns:repeat(3,1fr);gap:4%}.portrait h3,.image-grid h3,aside h3{font-size:24px;line-height:1.5}.portrait button,aside button{background:transparent;color:var(--green);border:0;border-bottom:1px solid;padding:3px 0}.image-grid{display:grid;grid-template-columns:1fr 1fr;gap:6%}.image-grid figure{margin:0}.image-grid img{width:100%;height:250px;object-fit:contain;background:#eeebdf;padding:12px}.image-grid figcaption{text-align:left}aside{border-left:3px solid var(--red);padding:0 20px}.hud,.game-controls{display:flex;gap:16px;align-items:center;flex-wrap:wrap}.hud{justify-content:space-between}#field{width:100%;background:#eee7d4;display:block;margin:12px 0;touch-action:manipulation}.game-controls button{padding:8px 14px;border:1px solid #d7cdb6;background:var(--cream);color:var(--green)}.game-controls button:disabled{opacity:.55}nav{overflow-x:auto;white-space:nowrap}@media(max-width:800px){.portrait,.image-grid{grid-template-columns:1fr;gap:18px}.image-grid img{height:210px}}
+
+/* Extended diary and research sections */
+.search-label{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.search-label input,.game-options select{font:inherit;padding:8px 12px;border:1px solid var(--line);background:var(--cream);color:var(--ink);border-radius:2px}
+.search-label input{width:min(100%,370px)}
+.diary-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:2.05;margin:14px 0 22px;padding:20px 24px;background:#f1ecdb;border-left:3px solid var(--red);font-family:"Noto Serif TC","PMingLiU",serif}
+.dates{max-height:740px}
+.subheading{margin-top:42px}
+.pair-grid,.research-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pair,.research-grid article{border:1px solid var(--line);background:var(--cream);padding:22px}
+.pair h3,.research-grid h3{margin:6px 0 12px;font-size:23px;line-height:1.5}
+.date-links{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.date-links button{font-size:14px;background:transparent;border:1px solid var(--line);color:var(--green);padding:4px 10px}
+.date-links button:hover{background:var(--green);color:white}
+.portrait{row-gap:26px}
+.stat-summary{font-weight:600;color:var(--green);border-top:2px solid var(--green);border-bottom:1px solid var(--line);padding:15px 0;margin:16px 0}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.stat-grid>div{border-top:1px solid var(--line);padding:10px 0}
+.stat-row{display:grid;grid-template-columns:minmax(74px,auto) 1fr 28px;gap:9px;align-items:center;font-size:15px;margin:8px 0}
+.stat-row b{text-align:right;font-variant-numeric:tabular-nums}
+.stat-track{height:11px;background:#ded9c6;overflow:hidden}
+.stat-track i{height:100%;display:block;background:#426557}
+.game-options{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:10px 0 18px}
+@media(max-width:760px){
+ .pair-grid,.research-grid,.stat-grid{grid-template-columns:1fr}
+ .diary-text{padding:14px 12px}
+ .dates{max-height:160px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow-y:auto;border-bottom:1px solid var(--line)}
+ .dates button{white-space:normal;width:100%;font-size:14px;padding:8px;line-height:1.5}
+ .dates span{display:block;margin:0}
+}
