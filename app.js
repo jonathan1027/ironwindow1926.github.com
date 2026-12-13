@@ -15,10 +15,7 @@ const entries = [
 ];
 const previous = new Map(entries.map(e=>[e[0],e]));
 const sourceByDate = new Map(transcripts.map(t=>[t.date,t]));
-const missing = [
-['02.07','獄中日常（待補書頁）'],['02.10','獄中日常（待補書頁）'],['03.01','獄中記錄（待補書頁）'],['03.09','獄中記錄（待補書頁）'],['05.11','獄中記錄（待補書頁）']
-];
-entries.splice(0,entries.length,...transcripts.map(t=>previous.get(t.date)||[t.date,t.title,t.date>='07.16'?1:0,t.summary,'與同主題日期並讀，可觀察生活與思想的變化。']),...missing.map(([date,title])=>[date,title,0,'尚未取得該日期的正文。','這個日期是先前推薦的研究線索，待補拍完整書頁後才能進行分析。']));
+entries.splice(0,entries.length,...transcripts.map(t=>previous.get(t.date)||[t.date,t.title,t.date>='07.16'?1:0,t.summary,'與同主題日期並讀，可觀察生活與思想的變化。']));
 entries.sort((a,b)=>a[0].localeCompare(b[0]));
 const $ = id => document.getElementById(id);
 let period = -1, selected = entries.findIndex(e=>e[0]==="01.21");
@@ -81,7 +78,7 @@ document.querySelectorAll('[data-entry]').forEach(b=>b.onclick=()=>openEntry(b.d
 
 $('entrySearch').addEventListener('input',renderReader);
 const complete=transcripts.filter(x=>!x.partial);
-$('coverage').textContent='已收錄 '+transcripts.length+' 個日期（'+complete.length+' 篇照片正文完整，'+(transcripts.length-complete.length)+' 篇缺文），另有 '+missing.length+' 個推薦日期待補書頁。';
+$('coverage').textContent='已收錄 '+transcripts.length+' 個日期（'+complete.length+' 篇照片正文完整，'+(transcripts.length-complete.length)+' 篇缺文）。';
 renderReader();
 function makeBars(id,items){
  const target=$(id);const max=Math.max(...items.map(x=>x[1]),1);
